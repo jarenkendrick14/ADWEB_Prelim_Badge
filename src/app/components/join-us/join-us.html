@@ -1,0 +1,43 @@
+<div class="container py-5">
+  <div class="row justify-content-center py-5">
+    <div class="col-lg-5">
+      <!-- Success State -->
+      <div *ngIf="isSubmitted" class="bg-dark text-white p-5 text-center shadow animate-fade-in">
+          <h2 class="fw-black mb-3">THANK YOU</h2>
+          <p class="small ls-wide opacity-75 mb-4">YOUR INTEREST HAS BEEN LOGGED FOR 2026</p>
+          <button class="btn btn-outline-light rounded-0 px-5 py-2" (click)="resetForm()">NEW REGISTRATION</button>
+      </div>
+
+      <!-- Form State -->
+      <div *ngIf="!isSubmitted" class="bg-white p-5 border shadow-lg rounded-0">
+        <h4 class="fw-black text-center mb-1">REGISTRATION</h4>
+        <p class="text-muted small text-center mb-5 ls-wide">SECURE YOUR ATTENDANCE</p>
+
+        <div class="mb-4">
+          <label class="form-label small fw-bold text-muted ls-wide">LEGAL NAME</label>
+          <input type="text" [(ngModel)]="fullName" class="form-control rounded-0 bg-light border-0 py-3 px-3 shadow-none custom-input">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label small fw-bold text-muted ls-wide">CONTACT EMAIL</label>
+          <input type="email" [(ngModel)]="email" class="form-control rounded-0 bg-light border-0 py-3 px-3 shadow-none custom-input">
+        </div>
+
+        <div class="mb-5">
+          <label class="form-label small fw-bold text-muted ls-wide">INSTITUTION</label>
+          <input type="text" [(ngModel)]="affiliation" class="form-control rounded-0 bg-light border-0 py-3 px-3 shadow-none custom-input">
+        </div>
+
+        <!-- Live Data Binding Preview -->
+        <div class="p-3 mb-4 border-start border-3 border-dark bg-light small" *ngIf="fullName">
+           <div class="text-uppercase fw-black">{{ fullName }}</div>
+           <div class="text-muted">{{ affiliation || 'Independent Researcher' }}</div>
+        </div>
+
+        <button class="btn btn-dark w-100 rounded-0 py-3 fw-bold ls-wide" (click)="confirmInterest()">
+            CONFIRM INTEREST
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

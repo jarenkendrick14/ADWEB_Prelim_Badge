@@ -1,0 +1,26 @@
+<div class="py-5 bg-white border-bottom">
+  <div class="container py-5 text-center">
+    <h1 class="display-1 fw-black text-dark mb-0 ls-tight">{{ mainTitle }}</h1>
+    <h1 class="display-3 fw-light text-muted ls-wide">CONFERENCES 2026</h1>
+    <div class="mt-4">
+      <span class="badge bg-dark rounded-0 px-4 py-2 text-uppercase tracking-widest">Global Registration Open</span>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5 mt-4">
+  <div class="row g-5">
+    <div class="col-md-3" *ngFor="let item of conferences">
+      <div class="card border-0 h-100 bg-transparent card-hover">
+        <div class="overflow-hidden border">
+            <img [src]="item.img" class="card-img-top rounded-0 img-zoom" style="height: 350px; object-fit: cover;">
+        </div>
+        <div class="card-body px-0 pt-4">
+          <p class="text-muted small fw-bold mb-1 ls-wide">{{ item.cat }}</p>
+          <h4 class="fw-bold mb-3">{{ item.city }}</h4>
+          <p class="text-secondary small lh-base" style="font-weight: 300;">{{ item.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
